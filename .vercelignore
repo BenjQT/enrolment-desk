@@ -1,0 +1,7 @@
+.claude
+.github
+docs
+README.md
+logic.test.js
+*.csv
+*-backup.json

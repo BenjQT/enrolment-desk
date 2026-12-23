@@ -2,7 +2,7 @@
 
 A follow-up desk for tuition centres. It shows which parent to contact next, prepares the WhatsApp message, books the trial class and keeps a record of every call and chat.
 
-**[Open the app](https://benjqt.github.io/enrolment-desk/)** and choose "Explore with made-up families" to look around.
+**[Open the app](https://enrolment-desk.vercel.app)** and choose "Explore with made-up families" to look around.
 
 ![The follow-up screen: families in order of urgency on the left, one family's next step, message and trial times on the right](docs/screenshot.jpg)
 
@@ -39,4 +39,4 @@ node --test
 | `app.js` | Screens and actions |
 | `sw.js` | Offline support |
 
-Each push to `main` runs the tests and then deploys to GitHub Pages.
+Each push to `main` deploys to Vercel. A copy also goes to [GitHub Pages](https://benjqt.github.io/enrolment-desk/) once the tests pass. Records saved at one address do not appear at the other.
