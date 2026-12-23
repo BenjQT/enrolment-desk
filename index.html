@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enrolment Desk</title>
+<meta name="description" content="Follow up on tuition enquiries, book trial classes and keep a record of every call and chat.">
+<meta name="theme-color" content="#2a2a78">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <h1><img src="icons/icon.svg" alt="" width="28" height="28"> Enrolment Desk</h1>
+  <nav aria-label="Main" id="nav"></nav>
+  <p id="shift"></p>
+  <button class="add" data-act="add">Add enquiry</button>
+</header>
+<div id="banner"></div>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Enrolment Desk needs JavaScript. Turn it on in your browser settings and reload.</noscript>
+<script src="logic.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
