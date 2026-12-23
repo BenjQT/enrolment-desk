@@ -153,6 +153,13 @@ function dueLine(l) {
   return l.next <= now ? 'Due ' + near(l.next) : 'Next: ' + near(l.next);
 }
 // One plain instruction, so nobody has to read the history to know what to do.
+// The test receptionist runs in ElevenLabs and only knows the made-up family s1, so it is offered there alone.
+const RECEPTIONIST = 'https://elevenlabs.io/app/talk-to?agent_id=agent_7801maggv763ec1ss5mtqstt10fz';
+const receptionist = l => !(l.sample && l.id === 's1') ? '' : `<section class="demo"><h3>Try the AI receptionist</h3>
+      <p>It follows up when a parent hasn't replied on WhatsApp. You answer as Mdm Tan, whose son Wei Jie is in P5.</p>
+      <a class="btn" href="${RECEPTIONIST}" target="_blank" rel="noopener noreferrer" aria-describedby="demohint">${icon('chat')} Talk to the receptionist</a>
+      <span class="hint" id="demohint">Opens ElevenLabs in a new tab. It uses your microphone and records the conversation, so don't share real details. No phone call is made.</span></section>`;
+
 function nextStep(l) {
   const now = Date.now(), kid = l.child;
   if (l.trial && l.trial.start <= now) return `Record whether ${kid} came to the trial on ${when(l.trial.start)}.`;
@@ -206,7 +213,7 @@ function detailHTML(l) {
   if (l.stop) return head + `<p class="notice">This parent asked us to stop contacting them, so calling and messaging are off.</p><section class="block"><h3>History</h3>${historyHTML(l)}</section>`;
   const d = draft(l);
   return head + pathHTML(l) + `
-    <div class="step"><p id="step">${esc(nextStep(l))}</p><div class="acts"><a class="btn" href="tel:+${l.phone}">${icon('phone')} Call</a><button class="num" data-act="copy-phone" aria-label="Copy number ${showPhone(l.phone)}">${showPhone(l.phone)} ${icon('copy')}</button></div></div>
+    <div class="step"><p id="step">${esc(nextStep(l))}</p><div class="acts"><a class="btn" href="tel:+${l.phone}">${icon('phone')} Call</a><button class="num" data-act="copy-phone" aria-label="Copy number ${showPhone(l.phone)}">${showPhone(l.phone)} ${icon('copy')}</button></div></div>${receptionist(l)}
     <div class="cols"><div>
       <section class="block"><h3>Message</h3>
         <label for="tpl">Start from</label><select id="tpl">${options(db.templates.map(t => [t.id, t.name]), d.tpl)}</select>

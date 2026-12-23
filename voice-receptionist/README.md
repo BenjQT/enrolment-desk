@@ -2,6 +2,8 @@
 
 An AI phone receptionist for parents who have not replied on WhatsApp. It runs in ElevenLabs, not in this app. This folder is a copy of its setup: pushing a change here does not change the live agent.
 
+**Try it:** open the app, choose "Explore with made-up families", open Mdm Tan and choose "Talk to the receptionist".
+
 **Status:** browser test only. No phone number is connected, and it cannot read or update Enrolment Desk.
 
 ## Setup
