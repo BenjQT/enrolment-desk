@@ -38,5 +38,6 @@ node --test
 | `data.js` | Starting messages and made-up families |
 | `app.js` | Screens and actions |
 | `sw.js` | Offline support |
+| `voice-receptionist/` | Setup of the test phone receptionist, which runs in ElevenLabs |
 
 Each push to `main` deploys to Vercel. A copy also goes to [GitHub Pages](https://benjqt.github.io/enrolment-desk/) once the tests pass. Records saved at one address do not appear at the other.
